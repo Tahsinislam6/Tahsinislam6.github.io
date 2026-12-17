@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahsin Islam | Software engineer</title>
+<meta name="description" content="Tahsin Islam is a London-based software engineer building C++ and Python trading and data infrastructure, aiming at quantitative development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B5FFF;text-underline-offset:3px}a:hover{color:#0847BF}
+</style>
+</head>
+<body>
+<div style="background:#FFFFFF;color:#1F2328;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.6">
+<div style="max-width:720px;margin:0 auto;padding:0 28px;box-sizing:border-box">
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;padding:36px 0 0">
+<div style="font-weight:700;font-size:18px">Tahsin Islam</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px">
+<a href="#work">Projects</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+
+<div style="padding:80px 0 56px;display:flex;flex-direction:column;gap:22px">
+<h1 style="margin:0;font-size:42px;line-height:1.15;font-weight:600;letter-spacing:-0.01em">Software engineer building trading and data infrastructure, aiming at quantitative development.</h1>
+<p style="margin:0;font-size:19px">I write C++ and Python tools for backtesting and analysing trading strategies, and before that I built Kafka pipelines handling over a million messages an hour. I like systems that are tested properly and fail in ways you can see.</p>
+<p style="margin:0;font-size:19px">Based in London. Available to start in two weeks.</p>
+</div>
+
+<div id="work" style="padding-bottom:56px">
+<h2 style="margin:0 0 20px;font-size:17px;font-variant:small-caps;letter-spacing:0.06em;color:#59636E">Projects</h2>
+
+<div style="padding:24px 0;border-top:1px solid #E1E4E8">
+<div style="color:#59636E;font-size:15px">Personal project, C++20</div>
+<h3 style="font-weight:600;font-size:22px;margin:2px 0 0;line-height:1.35">BacktestingEngine: a C++ backtesting engine with a web interface</h3>
+<p style="margin:10px 0 0">A C++20 engine for daily-bar strategies. It loads data in several CSV layouts, runs single-asset, multi-asset and portfolio backtests with separate "sleeves" of cash, and computes the usual metrics (CAGR, drawdown, Sharpe, Sortino, MAR, profit factor and others). A local HTTP server and a Svelte web app sit on top, and every run is saved as a JSON file.</p>
+<p style="margin:10px 0 0"><strong>How it's built:</strong> a reusable library target with a strategy registry, so strategies plug in without living in the engine repository. Every module has its own tests, and I check the tests by breaking the code on purpose. It also includes a parameter-sweep check that compares results against shuffled copies of the data, to help judge whether a result could be luck.</p>
+<figure style="margin:16px 0"><img src="images/web-app.png" alt="The BacktestingEngine web app showing a two-sleeve portfolio run with its metrics, a table of sleeves and a stacked equity curve" width="1901" height="967" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #E1E4E8"><figcaption style="margin-top:8px;color:#59636E;font-size:14px">The web interface: a two-sleeve portfolio run with its metrics, per-sleeve results and equity curve.</figcaption></figure>
+<figure style="margin:0 0 16px"><img src="images/equity-drawdown.png" alt="Stacked equity curves for two sleeves with the portfolio drawdown plotted underneath" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #E1E4E8"><figcaption style="margin-top:8px;color:#59636E;font-size:14px">Equity by sleeve, stacked, with the portfolio drawdown underneath and a range slider to zoom.</figcaption></figure>
+<p style="margin:0"><strong>Known limits:</strong> daily data only. Portfolio runs do not model spreads or swap yet. The public engine contains only a buy-and-hold baseline; the strategies shown above are implementations of publicly documented ideas and live in a separate repository.</p>
+<p style="margin:10px 0 0;color:#59636E;font-size:15px">C++20, CMake, cpp-httplib, Svelte, ECharts</p>
+<p style="margin:6px 0 0;font-size:15px"><a href="https://github.com/Tahsinislam6/BacktestingEngine">Source on GitHub</a></p>
+</div>
+
+<div style="padding:24px 0;border-top:1px solid #E1E4E8">
+<div style="color:#59636E;font-size:15px">Personal project</div>
+<h3 style="font-weight:600;font-size:22px;margin:2px 0 0;line-height:1.35">TradeForge: testing MetaTrader indicators from Python</h3>
+<p style="margin:10px 0 0">MetaTrader 4 indicators only run inside the platform, which makes them hard to test properly. TradeForge runs them from Python: a ZeroMQ bridge feeds historical data through custom MQL4/MQL5 indicators and returns the signals, so strategies can be replayed and evaluated outside the terminal.</p>
+<p style="margin:10px 0 0;color:#59636E;font-size:15px">Python, ZeroMQ, MQL4/MQL5</p>
+<p style="margin:6px 0 0;font-size:15px"><a href="https://github.com/Tahsinislam6/TradeForge">Source on GitHub</a></p>
+</div>
+
+<div style="padding:24px 0;border-top:1px solid #E1E4E8;border-bottom:1px solid #E1E4E8">
+<div style="color:#59636E;font-size:15px">Local Grown Salads, 2024 to 2026</div>
+<h3 style="font-weight:600;font-size:22px;margin:2px 0 0;line-height:1.35">High-throughput event pipeline for an IoT platform</h3>
+<p style="margin:10px 0 0">I built backend services and Apache Kafka pipelines that processed over 1 million messages per hour, supported more than 5,000 concurrent device connections, and ran at 99.9% uptime through error handling and automated recovery. I also designed REST APIs for three new features and halved deployment time with Docker and CI/CD.</p>
+<p style="margin:10px 0 0;color:#59636E;font-size:15px">Apache Kafka, Docker, REST APIs, PostgreSQL</p>
+</div>
+</div>
+
+<div id="about" style="padding-bottom:56px">
+<h2 style="margin:0 0 20px;font-size:17px;font-variant:small-caps;letter-spacing:0.06em;color:#59636E">About</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0">I graduated from City, University of London with a 2:1 in Computer Science. Before software I worked in live broadcast operations, where I learned to diagnose faults quickly while a system was running.</p>
+<p style="margin:0"><strong>Languages:</strong> C++ (C++20), Python, Java, MQL4/MQL5.<br><strong>Tools:</strong> CMake, Kafka, Docker, Git, PostgreSQL, MySQL, GCP.</p>
+</div>
+</div>
+
+<div id="contact" style="padding:40px 0 72px;border-top:1px solid #E1E4E8">
+<h2 style="margin:0 0 16px;font-size:28px;line-height:1.2">Contact</h2>
+<p style="margin:0;font-size:19px"><a href="mailto:islammdtahsin202@gmail.com">islammdtahsin202@gmail.com</a></p>
+<p style="margin:12px 0 0;font-size:15px"><a href="https://www.linkedin.com/in/mdtahsini/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://github.com/Tahsinislam6">GitHub</a></p>
+</div>
+
+</div>
+</div>
+</body>
+</html>
